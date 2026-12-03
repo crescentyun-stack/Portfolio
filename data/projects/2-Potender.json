@@ -1,0 +1,637 @@
+{
+  "id": "2-Potender",
+  "doc": "Potender기술문서.md",
+  "schemaVersion": 2,
+  "title": "Potender",
+  "tagline": "판타지 세계의 바텐더가 되어 손님의 주문을 듣고 쉐이커에 포션을 넣고 섞어서 대접하는 메타퀘스트 VR 게임",
+  "cover": "images/main.png",
+  "intent": {
+    "text": "기획 단계에서 정한 핵심 경험은 \"손으로 직접 재료를 붓고, 쉐이커를 흔들어 포션을 완성하는 바텐더의 손맛\" 과 \"손님의 대사를 해석해 맞는 포션을 찾아내는 재미\" 였습니다.",
+    "verbatim": true
+  },
+  "team": {
+    "type": "solo",
+    "size": "1인",
+    "role": "게임 기획 (코드는 Claude Code로 작성)"
+  },
+  "meta": [
+    {
+      "label": "장르",
+      "value": "VR 캐쥬얼 시뮬레이터"
+    },
+    {
+      "label": "기간",
+      "value": "2026.11.17 ~ 2026.11.22"
+    },
+    {
+      "label": "인원",
+      "value": "1인(수업 과제)"
+    },
+    {
+      "label": "환경",
+      "value": "Unity6 · XR Interaction Toolkit 3.5 · OpenXR"
+    }
+  ],
+  "tags": [
+    "Unity 6",
+    "VR",
+    "Meta Quest",
+    "XR Interaction Toolkit",
+    "OpenXR",
+    "ScriptableObject",
+    "Claude Code"
+  ],
+  "links": {
+    "github": "https://github.com/KooHoo-Dev/3rd-xr-project-crescentyun-stack.git",
+    "video": "https://youtu.be/FoxmnlIQebQ",
+    "extra": [
+      {
+        "label": "Shorts",
+        "url": "https://youtube.com/shorts/oe1mRSz6k4w"
+      }
+    ]
+  },
+  "highlights": [
+    {
+      "title": "포물선 물줄기로 재료 붓기",
+      "what": "재료 병을 잡아서 기울이기만 하면 내용물이 나오고, 살짝 기울이면 졸졸, 거꾸로 들면 콸콸 나옵니다.",
+      "how": "병의 위쪽 축과 월드 위쪽의 각도로 붓는 양(70°부터 +50°까지 25% → 100%)을 정하고, 주둥이 방향 초기 속도에 중력을 적용한 포물선을 32개 구간으로 나눠 구간마다 레이캐스트해 처음 맞은 곳을 찾습니다. 화면의 LineRenderer도 같은 점을 씁니다.",
+      "why": "처음에는 주둥이에서 수직 아래로 레이를 한 번 쏴서 판정했는데, 눈에 보이는 물줄기와 실제로 들어가는 위치가 달라 어색했습니다. 포물선 추적으로 보이는 물줄기와 실제 판정을 같게 만들었습니다.",
+      "section": "3-1 재료 붓기",
+      "image": null
+    },
+    {
+      "title": "이동 거리 누적으로 흔들기 판정",
+      "what": "뚜껑을 닫은 쉐이커를 약 2~3초 흔들면 섞기가 완료되고, 그 순간 판정을 미리 돌려 완성 여부를 바로 알려 줍니다.",
+      "how": "방향과 상관없이 일정 속도(0.8~8 m/s)로 움직인 거리를 누적해 6m가 되면 완료합니다. 너무 느린 이동(들고 옮기기)과 너무 빠른 값(트래킹 튐)은 무시합니다.",
+      "why": "방향 전환 횟수를 세는 방식은 사람마다 흔드는 방향 · 폭이 달라 판정이 들쭉날쭉해질 수 있어, 방향과 상관없는 단순한 거리 누적 방식을 택했습니다.",
+      "section": "4-1. 포션 완성",
+      "image": null
+    },
+    {
+      "title": "서빙 트레이 규칙",
+      "what": "포션이 든 잔을 손님 앞 서빙 트레이에 올리면 그 손님에게 서빙되고, 주문한 포션이 맞는지만 봅니다.",
+      "how": "트레이는 `XRSocketInteractor`로 `Glass` Interaction Layer만 받고, 잔이 가득 찼거나 0.5초 동안 양이 그대로일 때 서빙합니다. 서빙 0.8초 뒤 잔을 비워 원래 자리로 돌려보냅니다(`ReturnToHome`).",
+      "why": "병 · 쉐이커가 트레이에 붙지 않게 하고, 트레이에 올려둔 채 따라도 따르는 중에는 기다려 주며, 잔을 다시 가지러 갈 필요 없이 바로 다음 제조를 하게 하기 위해서입니다.",
+      "section": "5-2. 서빙 트레이",
+      "image": {
+        "src": "images/serve.jpg",
+        "w": 1920,
+        "h": 1080,
+        "caption": {
+          "text": "서빙",
+          "verbatim": true
+        }
+      }
+    },
+    {
+      "title": "불꽃 포션 던지기",
+      "what": "불꽃 포션이 든 잔을 휘두르며 놓으면 날아가 부딪힌 곳에서 폭발해, 영업 중 습격한 고블린을 쫓아냅니다.",
+      "how": "잔을 손에서 놓는 순간 장전하고, 2m/s 이상으로 부딪히거나 고블린에 닿으면 폭발합니다. 폭발 지점 반경 0.9m 안에 고블린이 있으면 명중으로 칩니다.",
+      "why": "날아가는 중 포션이 쏟아져도 폭발이 취소되지 않게, 살살 내려놓을 때는 터지지 않게, 그리고 VR에서 정확히 맞히기 어려워 근처에만 맞아도 인정되도록 조준을 보정했습니다.",
+      "section": "6-2. 포션 던지기",
+      "image": null
+    }
+  ],
+  "troubleshooting": [
+    {
+      "title": "보이는 물줄기와 재료가 들어가는 위치가 다름",
+      "problem": "보이는 물줄기와 재료가 들어가는 위치가 다름",
+      "cause": "병 입구에서 수직 아래로 레이 1번만 쏴서 판정",
+      "solution": "포물선 경로를 구간별 레이캐스트로 추적하고, 화면의 물줄기도 같은 점으로 그림",
+      "result": "보이는 것 = 판정",
+      "lesson": "",
+      "section": "7-2. 제작 중 겪은 문제와 해결"
+    },
+    {
+      "title": "잔에 따르는 도중 뚜껑이 강제로 닫히는 문제",
+      "problem": "잔에 따르는 도중 뚜껑이 강제로 닫히고 \"완성\" 팝업이 뜸",
+      "cause": "뚜껑의 제자리 복귀(`ReturnToHome`)가 눕혀 둔 뚜껑을 3초 뒤 쉐이커 소켓으로 돌려보냄",
+      "solution": "뚜껑은 바닥에 떨어졌을 때만 복귀, 쉐이커가 따르는 중이거나 45° 이상 기울어져 있으면 대기",
+      "result": "",
+      "lesson": "",
+      "section": "7-2. 제작 중 겪은 문제와 해결"
+    },
+    {
+      "title": "손님 두 명의 말풍선이 겹치는 문제",
+      "problem": "손님 두 명의 말풍선이 겹침",
+      "cause": "말풍선 폭(약 1.3m)이 자리 간격(0.75m)보다 넓음",
+      "solution": "자리들을 플레이어 기준 좌우로 정렬해 바깥쪽으로 자동으로 밀어냄",
+      "result": "",
+      "lesson": "",
+      "section": "7-2. 제작 중 겪은 문제와 해결"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "images/loop.jpg",
+      "w": 1920,
+      "h": 1080,
+      "caption": "주문"
+    },
+    {
+      "src": "images/serve.jpg",
+      "w": 1920,
+      "h": 1080,
+      "caption": "서빙"
+    },
+    {
+      "src": "images/mixed.jpg",
+      "w": 1920,
+      "h": 1080,
+      "caption": "성공"
+    },
+    {
+      "src": "images/angry.jpg",
+      "w": 1920,
+      "h": 1080,
+      "caption": "화난 손님"
+    },
+    {
+      "src": "images/end.jpg",
+      "w": 500,
+      "h": 230,
+      "caption": "정산"
+    }
+  ],
+  "retro": {
+    "achieved": [
+      "핵심 경험(붓고 흔드는 바텐더의 손맛, 대사를 해석해 포션을 찾는 재미) 두 가지 모두 플레이 가능한 형태로 구현",
+      "기획서의 필수(MVP) 범위를 젓기를 제외하고 모두 완성",
+      "기획에 없던 얼음 시스템, 단품 메뉴 · 우유, 손님 2명 동시 응대, 붓기 연출(포물선 물줄기 · 수면 출렁임 · 햅틱) 추가"
+    ],
+    "regrets": [
+      "제조법이 흔들기 하나뿐이라 반복 플레이 시 변화가 적음",
+      "재료 비율 판정을 사실상 꺼서 \"얼마나 부을지\" 고민하는 재미가 사라짐"
+    ],
+    "plans": [
+      "젓기를 다시 넣어 레시피별로 다른 손동작 요구 (판정이 제조법을 데이터로 받음)",
+      "쉐이커에 눈금 · 재료별 색 띠를 표시한 뒤 허용 오차를 0.2 수준으로 낮추기"
+    ],
+    "section": "7. 회고"
+  },
+  "deck": {
+    "chapters": [
+      {
+        "key": "intro",
+        "title": "게임 소개",
+        "sectionPath": [
+          "1. 게임 소개"
+        ]
+      },
+      {
+        "key": "play",
+        "title": "게임 플레이",
+        "sectionPath": [
+          "2. 게임 플레이"
+        ]
+      },
+      {
+        "key": "pour",
+        "title": "재료 붓기",
+        "sectionPath": [
+          "3-1 재료 붓기"
+        ]
+      },
+      {
+        "key": "ice",
+        "title": "얼음 넣기",
+        "sectionPath": [
+          "3-2. 얼음 넣기"
+        ]
+      },
+      {
+        "key": "shake",
+        "title": "포션 섞기(흔들기)",
+        "sectionPath": [
+          "4. 포션 섞기(흔들기)"
+        ]
+      },
+      {
+        "key": "serve",
+        "title": "서빙",
+        "sectionPath": [
+          "5. 서빙"
+        ]
+      },
+      {
+        "key": "goblin",
+        "title": "고블린 습격과 포션 던지기",
+        "sectionPath": [
+          "6. 고블린 습격과 포션 던지기"
+        ]
+      }
+    ],
+    "slides": [
+      {
+        "key": "intro",
+        "chapter": "intro",
+        "layout": "overview",
+        "tab": "개요",
+        "title": {
+          "text": "1. 게임 소개",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "Potender는 직접 포션을 제조하는 바텐더가 되어 보는 게임입니다.",
+          "verbatim": false
+        },
+        "sectionPath": [
+          "1. 게임 소개"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "하루동안 가게를 운영하며 손님의 사연을 듣고 포션을 쉐이커에 넣고 직접 흔들어서 제조하고 서빙합니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "5가지의 재료와 얼음을 조합해 일반포션 4종, 단일 2종, 그리고 고블린을 쫓아내는 공격용 불꽃 포션까지 총 7가지 메뉴를 만들 수 있습니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "플레이어는 UI로 띄워진 메뉴판의 포션 효과를 읽고 어떤 포션이 필요한지 추리해서 만들어야 합니다",
+            "verbatim": true
+          }
+        ],
+        "visuals": []
+      },
+      {
+        "key": "controls",
+        "chapter": "play",
+        "layout": "full",
+        "tab": "개요",
+        "title": {
+          "text": "2-2. 조작",
+          "verbatim": true
+        },
+        "lead": null,
+        "sectionPath": [
+          "2. 게임 플레이",
+          "2-2. 조작"
+        ],
+        "points": [],
+        "visuals": [
+          {
+            "kind": "table",
+            "n": 1,
+            "fp": "조작|버튼|결과"
+          }
+        ]
+      },
+      {
+        "key": "reference",
+        "chapter": "play",
+        "layout": "full",
+        "tab": "개요",
+        "title": {
+          "text": "2-3. 레퍼런스와 비교",
+          "verbatim": true
+        },
+        "lead": null,
+        "sectionPath": [
+          "2. 게임 플레이",
+          "2-3. 레퍼런스와 비교"
+        ],
+        "points": [],
+        "visuals": [
+          {
+            "kind": "table",
+            "n": 1,
+            "fp": "참고한 게임|게임에서 참고한 것|내 게임에서 다르게 한 것"
+          }
+        ]
+      },
+      {
+        "key": "pour",
+        "chapter": "pour",
+        "layout": "code",
+        "tab": "구현",
+        "title": {
+          "text": "3-1 재료 붓기",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "재료 병은 잡아서 기울이기만 하면 내용물이 나옵니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "3-1 재료 붓기"
+        ],
+        "points": [
+          {
+            "label": "문제",
+            "text": "처음에는 병 주둥이에서 수직 아래로 레이를 한 번 쏴서 판정했는데, 눈에 보이는 물줄기와 실제로 들어가는 위치가 달라 어색했습니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "화면에 그리는 LineRenderer도 같은 점들을 쓰기 때문에 보이는 물줄기 = 실제 판정이 됩니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "code",
+            "n": 1,
+            "fp": "// PourUtil.Trace — 포물선을 32개 구간으로 나눠 구간별 레이캐스트"
+          }
+        ]
+      },
+      {
+        "key": "ice",
+        "chapter": "ice",
+        "layout": "overview",
+        "tab": "구현",
+        "title": {
+          "text": "3-2. 얼음 넣기",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "포션을 만들 기 전에는 얼음이 2개 이상 들어가야 합니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "3-2. 얼음 넣기"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "얼음을 쉐이커 입구에 넣으면 IceIntake 트리거가 개수를 +1 하고 얼음 큐브를 없앱니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "불꽃 포션은 얼음이 들어가면 실패합니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "같은 재료라도 얼음 유무로 다른 포션이 될 수 있게 하려는 설계입니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": []
+      },
+      {
+        "key": "shake",
+        "chapter": "shake",
+        "layout": "code",
+        "tab": "구현",
+        "title": {
+          "text": "4-1. 포션 완성",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "재료를 다 넣었으면 뚜껑을 쉐이커에 덮고 흔듭니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "4. 포션 섞기(흔들기)",
+          "4-1. 포션 완성"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "그래서 방향과 상관없이 일정 속도 이상으로 움직인 거리를 누적 하는 단순한 방식을 택했습니다.",
+            "verbatim": false
+          },
+          {
+            "label": "",
+            "text": "방향과 상관없이 위아래 · 좌우 어떻게 흔들어도 인정되고, 세게 흔들수록 빨리 끝납니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "code",
+            "n": 1,
+            "fp": "// ShakeDetector.LateUpdate"
+          }
+        ]
+      },
+      {
+        "key": "methods",
+        "chapter": "shake",
+        "layout": "full",
+        "tab": "선택",
+        "title": {
+          "text": "4-2. 다른 제조 방법",
+          "verbatim": true
+        },
+        "lead": null,
+        "sectionPath": [
+          "4. 포션 섞기(흔들기)",
+          "4-2. 다른 제조 방법"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "5일이라는 짧은 기간 안에 한 가지 동작을 확실하게 다듬는 쪽을 택했고, 남은 시간은 얼음 · 붓기 연출 · 고블린 습격에 썼습니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "table",
+            "n": 1,
+            "fp": "제조법|계획|결과"
+          }
+        ]
+      },
+      {
+        "key": "judge",
+        "chapter": "shake",
+        "layout": "full",
+        "tab": "구조",
+        "title": {
+          "text": "4-3. 판정과 실패(폭발) 피드백",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "실패하면 어디서 틀렸는지 이유를 함께 돌려줍니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "4. 포션 섞기(흔들기)",
+          "4-3. 판정과 실패(폭발) 피드백"
+        ],
+        "points": [],
+        "visuals": [
+          {
+            "kind": "table",
+            "n": 2,
+            "fp": "순서|검사|실패 메시지 예"
+          }
+        ]
+      },
+      {
+        "key": "order",
+        "chapter": "serve",
+        "layout": "visual",
+        "tab": "개요",
+        "title": {
+          "text": "5-1. 주문 (손님 인내심)",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "카운터에는 손님 자리가 2개 있어 최대 두 명을 동시에 응대합니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "5. 서빙",
+          "5-1. 주문 (손님 인내심)"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "말풍선 아래 인내심 게이지(90초) 가 줄어들고, 0이 되면 \"됐어, 안 마셔!\" 하고 화를 내며 떠납니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "고블린 습격 중에는 인내심이 멈춰서 습격 대응 때문에 손님을 잃지 않습니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "image",
+            "src": "images/loop.jpg",
+            "w": 1920,
+            "h": 1080,
+            "caption": {
+              "text": "주문",
+              "verbatim": true
+            }
+          }
+        ]
+      },
+      {
+        "key": "tray",
+        "chapter": "serve",
+        "layout": "visual",
+        "tab": "구현",
+        "title": {
+          "text": "5-2. 서빙 트레이",
+          "verbatim": true
+        },
+        "lead": null,
+        "sectionPath": [
+          "5. 서빙",
+          "5-2. 서빙 트레이"
+        ],
+        "points": [],
+        "visuals": [
+          {
+            "kind": "image",
+            "src": "images/serve.jpg",
+            "w": 1920,
+            "h": 1080,
+            "caption": {
+              "text": "서빙",
+              "verbatim": true
+            }
+          },
+          {
+            "kind": "table",
+            "n": 1,
+            "fp": "규칙|이유"
+          }
+        ]
+      },
+      {
+        "key": "tip",
+        "chapter": "serve",
+        "layout": "visual",
+        "tab": "결과",
+        "title": {
+          "text": "5-3. 팁",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "팁이 곧 점수입니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "5. 서빙",
+          "5-3. 팁"
+        ],
+        "points": [],
+        "visuals": [
+          {
+            "kind": "table",
+            "n": 1,
+            "fp": "상황|결과"
+          },
+          {
+            "kind": "image",
+            "src": "images/end.jpg",
+            "w": 500,
+            "h": 230,
+            "caption": {
+              "text": "정산",
+              "verbatim": true
+            }
+          }
+        ]
+      },
+      {
+        "key": "raid",
+        "chapter": "goblin",
+        "layout": "overview",
+        "tab": "흐름",
+        "title": {
+          "text": "6-1. 고블린 습격 흐름",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "영업 시간의 35~50% 사이 랜덤한 시점에 고블린이 습격합니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "6. 고블린 습격과 포션 던지기",
+          "6-1. 고블린 습격 흐름"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "제한시간은 초기 단계 35초였는데 실제 테스트에서 제조 + 투척까지 빠듯해서 55초로 늘렸습니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": []
+      },
+      {
+        "key": "throw",
+        "chapter": "goblin",
+        "layout": "visual",
+        "tab": "구현",
+        "title": {
+          "text": "6-2. 포션 던지기",
+          "verbatim": true
+        },
+        "lead": null,
+        "sectionPath": [
+          "6. 고블린 습격과 포션 던지기",
+          "6-2. 포션 던지기"
+        ],
+        "points": [],
+        "visuals": [
+          {
+            "kind": "table",
+            "n": 2,
+            "fp": "규칙|이유"
+          },
+          {
+            "kind": "code",
+            "n": 1,
+            "fp": "void OnCollisionEnter(Collision c)"
+          }
+        ]
+      }
+    ]
+  }
+}

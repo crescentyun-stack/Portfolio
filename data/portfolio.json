@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24",
+  "generatedAt": "2026-12-03",
   "profile": {
     "name": "윤승민",
     "nameEn": "SeungMin Yun",
@@ -121,11 +121,21 @@
           "project": "00-Yggdrasil"
         }
       ]
+    },
+    {
+      "name": "게임 기획",
+      "evidence": [
+        {
+          "text": "포션 7종 레시피와 얼음·흔들기 판정으로 난이도를 잡은 VR 바텐더 게임 기획",
+          "project": "2-Potender"
+        }
+      ]
     }
   ],
   "projects": [
     "0-GolfTown",
     "00-Yggdrasil",
-    "1-Just-Shapes-And-Beats"
+    "1-Just-Shapes-And-Beats",
+    "2-Potender"
   ]
 }
