@@ -230,24 +230,32 @@ h2.t{font-family:"Galmuri14",var(--px);font-size:clamp(18px,2.4vw,32px);color:#f
 .thumb img{display:block;width:100%;height:auto}
 .thumb span{position:absolute;right:0;bottom:0;background:var(--pink);color:var(--paper);font-family:var(--px);font-size:11px;padding:2px 8px}
 .thumb:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--pink)}
+.screen{container-type:size}
 .dlg{position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 35%,#23334a,#0d1418 72%);overflow:hidden}
 .dlg .floor{position:absolute;left:0;right:0;bottom:0;height:42%;background:repeating-linear-gradient(90deg,#ffffff08 0 2px,transparent 2px 24px),linear-gradient(#1b2a26,#101a17)}
-.dlg .hero{position:absolute;left:50%;bottom:36%;width:19%;max-width:190px;transform:translateX(-50%);animation:bobH 1.6s steps(2) infinite}
+.dlg .hero{position:absolute;left:44%;bottom:36%;width:19%;max-width:190px;transform:translateX(-50%);animation:bobH 1.6s steps(2) infinite}
 .dlg .hero svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 0 #0006)}
 @keyframes bobH{0%,100%{transform:translateX(-50%)}50%{transform:translate(-50%,-4px)}}
-.dlg .shadow{position:absolute;left:50%;bottom:34.5%;width:17%;max-width:165px;height:12px;border-radius:50%;background:#0008;transform:translateX(-50%)}
+.dlg .shadow{position:absolute;left:44%;bottom:34.5%;width:17%;max-width:165px;height:12px;border-radius:50%;background:#0008;transform:translateX(-50%)}
 .dlg .box{position:absolute;left:6%;right:6%;bottom:4%;height:29%;border:3px solid #e9f3ee;background:#071010eb;box-shadow:0 0 0 3px #0b1412,inset 0 0 0 2px #2f4a43;padding:14px 18px 10px;display:flex;flex-direction:column;cursor:pointer}
-.dlg .nm{position:absolute;left:calc(6% + 14px);bottom:calc(33% + 1px);font-size:13px;color:#0b1412;background:var(--scrHi);padding:3px 12px;border:3px solid #e9f3ee;border-bottom:0}
-.dlg .say{flex:1;min-height:0;overflow:auto;font-size:clamp(13px,1.2vw,16px);line-height:1.75;color:#eef7f2}
+.dlg .nm{position:absolute;left:calc(6% + 14px);bottom:calc(33% + 1px);font-size:clamp(10px,2.2cqw,14px);color:#0b1412;background:var(--scrHi);padding:3px 12px;border:3px solid #e9f3ee;border-bottom:0}
+.dlg .say{flex:1;min-height:0;overflow:auto;font-size:clamp(11px,2.6cqw,17px);line-height:1.75;color:#eef7f2}
 .dlg .say .cur{animation:blink .8s steps(1) infinite;color:var(--scrHi)}
-.dlg .hint{flex:none;font-size:11px;color:var(--scrDim);text-align:right}
-.dlg .opts{position:absolute;right:3%;top:5%;width:35%;max-height:56%;overflow:auto;display:grid;gap:4px;padding:8px;background:#071010d9;border:2px solid #e9f3ee99}
-.dlg .opts .ttl{font-size:11px;color:var(--scrHi);padding:2px 4px 4px;letter-spacing:1px}
-.dlg .opts button{text-align:left;font-family:var(--px);font-size:clamp(11px,1vw,13px);color:#b9d6c6;padding:4px 6px 4px 20px;position:relative;line-height:1.45;border:1px solid transparent}
+.dlg .hint{flex:none;font-size:clamp(9px,1.8cqw,12px);color:var(--scrDim);text-align:right}
+.dlg .opts{position:absolute;right:2.5%;top:4%;width:40%;max-height:62%;overflow:hidden;display:grid;gap:4px;padding:8px;background:#071010d9;border:2px solid #e9f3ee99}
+.dlg .opts .ttl{font-size:clamp(9px,1.9cqw,12px);color:var(--scrHi);padding:2px 4px 4px;letter-spacing:1px;display:flex;justify-content:space-between;align-items:center}
+.dlg .opts .pgr{display:flex;align-items:center;gap:6px;color:#b9d6c6}
+.dlg .opts .pgr button{padding:1px 6px;font-size:clamp(9px,1.9cqw,12px);color:var(--scrHi);border:1px solid #ffffff40;display:inline-block;-webkit-line-clamp:unset}
+.dlg .opts .pgr button:hover{background:#ffffff20}
+.dlg .opts .pad{height:2.9em}
+.dlg .opts .ttl span:first-child{white-space:nowrap}
+.dlg .opts button.etc{margin-top:4px;border-top:1px dashed #ffffff30}
+.dlg .opts button{text-align:left;font-family:var(--px);font-size:clamp(9px,2.15cqw,14px);color:#b9d6c6;padding:3px 6px 3px 20px;position:relative;line-height:1.4;border:1px solid transparent;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dlg .opts button.on,.dlg .opts button:hover{color:#fff;background:#ffffff14;border-color:#ffffff30}
 .dlg .opts button.on::before{content:"▶";position:absolute;left:5px;color:var(--scrHi);animation:blink .8s steps(1) infinite}
 .dlg .opts button.done{color:#6f9c84}
 .dlg .opts button.etc{color:#8fb8a4}
+@container (max-width:560px){.dlg .opts button[data-k]{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.dlg .opts .pad{height:1.4em}.dlg .opts .ttl span:first-child{font-size:0}.dlg .opts .ttl span:first-child::after{content:'? 질문';font-size:clamp(9px,1.9cqw,12px)}}
 .chat{display:grid;gap:12px;margin-bottom:16px}
 .chat .m{max-width:88%;padding:9px 13px;border:2px solid var(--pink);font-size:.95em;line-height:1.7;position:relative}
 .chat .m small{display:block;font-family:var(--px);font-size:11px;color:var(--pdim);margin-bottom:2px}
@@ -524,30 +532,41 @@ function eject(after){
 }
 
 // ── 질문하기: 화면 가운데 캐릭터 · 아래 대화창 · 오른쪽 위 질문 선택지 / 설명서에는 대화 기록 ──
-let dlg={sel:0,text:'',typing:false,needType:true}, typeT=null, chatLog=[], asked=new Set();
+let dlg={sel:0,pg:0,text:'',typing:false,needType:true}, typeT=null, chatLog=[], asked=new Set();
 const dlgOn=()=>loaded===null&&pages()[page]&&pages()[page][0]==='질문하기';
 const HERO=['....hhhh....','...hhhhhh...','..hhhhhhhh..','..hssssssh..','..hsesseshh.','..hssssssh..','...ssssss...','..cccccccc..','.scccwwccccs.','.s.cccccc.s.','...dddddd...','...pp..pp...','...pp..pp...','..ee....ee..'];
 const HPAL={h:'#2b2240',s:'#ffd9b8',e:'#0b0e1c',c:'#2F6FEB',d:'#1d4bb0',p:'#3a3f6a',w:'#ffffff',m:'#b8325a'};
 function heroSVG(talk){const rows=HERO.slice();if(talk)rows[5]='..hssmmssh..';
   return `<svg viewBox="0 0 13 14" shape-rendering="crispEdges" aria-hidden="true">${rows.map((r,y)=>[...r].map((c,x)=>HPAL[c]?`<rect x="${x}" y="${y}" width="1" height="1" fill="${HPAL[c]}"/>`:'').join('')).join('')}</svg>`}
 const greetText=()=>DATA.greeting||`안녕하세요! 유니티 클라이언트 개발자 ${prof.name}입니다. 오른쪽 위에서 궁금한 질문을 골라 주세요.${DATA.faq.length?'':'<br>(답변을 준비하고 있어요. 질문을 남겨 주시면 메일로 답해 드릴게요.)'}`;
-function initChat(){if(chatLog.length)return;const g=greetText();chatLog=[{who:'dev',text:g}];dlg={sel:0,text:g,typing:false,needType:true}}
+function initChat(){if(chatLog.length)return;const g=greetText();chatLog=[{who:'dev',text:g}];dlg={sel:0,pg:0,text:g,typing:false,needType:true}}
 function dlgOpts(){return [...DATA.faq.map((f,i)=>({q:f.q,i})),{q:'목록에 없는 질문 남기기',etc:'ask'}]}
 function stopType(){clearInterval(typeT);typeT=null}
 function renderDlg(){
   initChat();
   const s=$('#scr'), o=dlgOpts();
   s.innerHTML=`<div class="dlg"><div class="floor"></div><div class="shadow"></div><div class="hero" id="hero">${heroSVG(false)}</div>
-    <div class="opts" role="listbox" aria-label="질문 고르기"><div class="ttl">? 질문 고르기</div>${o.map((x,k)=>`<button class="${k===dlg.sel?'on':''} ${x.etc?'etc':''} ${asked.has(k)&&!x.etc?'done':''}" data-k="${k}" role="option" aria-selected="${k===dlg.sel}">${x.etc?'✉ ':'Q. '}${x.q}</button>`).join('')}</div>
+    <div class="opts" id="opts" role="listbox" aria-label="질문 고르기"></div>
     <span class="nm">${prof.name}</span>
     <div class="box" id="dlgBox"><div class="say" id="say" aria-live="polite"></div><div class="hint" id="dlgHint"></div></div></div>`;
   s.classList.remove('off');
-  s.querySelectorAll('.opts button').forEach(b=>{b.onclick=()=>{dlg.sel=+b.dataset.k;markSel();ask(dlg.sel)};b.onmouseenter=()=>{dlg.sel=+b.dataset.k;markSel()}});
-  s.querySelector('.opts .on')?.scrollIntoView({block:'nearest'});
+  renderOpts();
   $('#dlgBox').onclick=()=>{if(dlg.typing)dlg.finish()};
   if(dlg.needType){dlg.needType=false;typeOut(dlg.text)}else showText(dlg.text);
 }
-function markSel(){document.querySelectorAll('.dlg .opts button').forEach(x=>{const on=+x.dataset.k===dlg.sel;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});document.querySelector('.dlg .opts .on')?.scrollIntoView({block:'nearest'})}
+const PER=3; // 한 쪽에 보이는 질문 수 (+ 맨 아래 '질문 남기기' 고정)
+function renderOpts(){
+  const box=$('#opts'); if(!box)return;
+  const o=dlgOpts(), n=DATA.faq.length, pages=Math.max(1,Math.ceil(n/PER));
+  dlg.pg=Math.min(Math.max(0,dlg.pg),pages-1);
+  const vis=[...Array(n).keys()].slice(dlg.pg*PER,dlg.pg*PER+PER);
+  const btn=k=>{const x=o[k];return `<button class="${k===dlg.sel?'on':''} ${x.etc?'etc':''} ${asked.has(k)&&!x.etc?'done':''}" data-k="${k}" role="option" aria-selected="${k===dlg.sel}">${x.etc?'✉ ':'Q. '}${x.q}</button>`};
+  box.innerHTML=`<div class="ttl"><span>? 질문 고르기</span>${pages>1?`<span class="pgr"><button class="pv" aria-label="이전 질문 목록">◀</button>${dlg.pg+1}/${pages}<button class="nx" aria-label="다음 질문 목록">▶</button></span>`:''}</div>
+    ${vis.map(btn).join('')}${vis.length<PER&&pages>1?'<div class="pad"></div>'.repeat(PER-vis.length):''}${btn(n)}`;
+  box.querySelectorAll('button[data-k]').forEach(b=>{b.onclick=e=>{e.stopPropagation();dlg.sel=+b.dataset.k;ask(dlg.sel)};b.onmouseenter=()=>{if(dlg.sel!==+b.dataset.k){dlg.sel=+b.dataset.k;box.querySelectorAll('button[data-k]').forEach(x=>{const on=+x.dataset.k===dlg.sel;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)})}}});
+  const flip=d=>{dlg.pg=(dlg.pg+d+pages)%pages;dlg.sel=Math.min(dlg.pg*PER,n-1);renderOpts()};
+  box.querySelector('.pv')?.addEventListener('click',()=>flip(-1));box.querySelector('.nx')?.addEventListener('click',()=>flip(1));
+}
 const plainOf=html=>new DOMParser().parseFromString(html.replace(/<br\s*\/?>/g,'\n'),'text/html').documentElement.textContent;
 function showText(html){const say=$('#say');if(!say)return;say.innerHTML=escH(plainOf(html)).replace(/\n/g,'<br>');$('#dlgHint').textContent='▲▼ 질문 고르기 · A 묻기'}
 function typeOut(html){
@@ -572,7 +591,7 @@ function ask(k){
   if(o.etc){const h=$('#askHead');if(h){body.scrollTop=h.offsetTop-12;setTimeout(()=>($('#askName')||$('#askEmail'))?.focus({preventScroll:true}),reduce?0:300)}}
   else{const c=$('#chat');if(c&&c.lastElementChild){const last=c.lastElementChild;body.scrollTop=Math.max(0,last.offsetTop+last.offsetHeight-body.clientHeight+40)}}
 }
-function dlgMove(d){const n=dlgOpts().length;dlg.sel=(dlg.sel+d+n)%n;markSel()}
+function dlgMove(d){const n=DATA.faq.length,t=n+1;dlg.sel=(dlg.sel+d+t)%t;if(dlg.sel<n)dlg.pg=Math.floor(dlg.sel/PER);renderOpts()}
 function dlgOk(){if(dlg.typing){dlg.finish();return}ask(dlg.sel)}
 function dlgBack(){if(dlg.typing)dlg.finish()}
 
