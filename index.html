@@ -141,6 +141,11 @@ h2.t{font-family:"Galmuri14",var(--px);font-size:clamp(18px,2.4vw,32px);color:#f
 .mhead small{display:block;font-family:var(--px);font-size:11px;letter-spacing:2px;opacity:.85}
 .mhead h2{font-family:"Galmuri14",var(--px);font-weight:400;font-size:clamp(22px,1.8vw,34px);line-height:1.2;margin-top:4px;text-shadow:2px 2px 0 #0003}
 .mhead .ed{font-family:var(--px);font-size:11px;opacity:.85;white-space:nowrap}
+.mside{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+.mhome{font-family:var(--px);font-size:12px;color:#fff;background:#ffffff1f;border:1.5px solid #ffffffb0;border-radius:4px;padding:5px 12px;cursor:pointer;box-shadow:2px 2px 0 #0003;white-space:nowrap}
+.mhome:hover{background:#fff;color:#1a1520}
+.mhome:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #0003}
+.mhome[hidden]{display:none}
 .mtabs{display:flex;gap:4px;padding:10px 20px 0 30px;background:var(--paper2);flex:none;overflow-x:auto}
 .mtabs button{font-family:var(--px);font-size:clamp(12px,.75vw,14px);padding:7px 12px 6px;border-radius:6px 6px 0 0;color:var(--pdim);white-space:nowrap}
 .mtabs button:hover{color:var(--pink);background:#ffffff80}
@@ -261,7 +266,7 @@ h2.t{font-family:"Galmuri14",var(--px);font-size:clamp(18px,2.4vw,32px);color:#f
   </div>
 
   <article class="manual" id="manual" aria-live="polite">
-    <header class="mhead"><div><small id="mKick"></small><h2 id="mTitle"></h2></div><span class="ed" id="mEd"></span></header>
+    <header class="mhead"><div><small id="mKick"></small><h2 id="mTitle"></h2></div><div class="mside"><button class="mhome" id="mHome" hidden aria-label="카트리지를 꺼내고 처음 화면으로">⌂ 처음으로</button><span class="ed" id="mEd"></span></div></header>
     <nav class="mtabs" id="mTabs" aria-label="설명서 쪽"></nav>
     <div class="mbody" id="mBody"></div>
     <footer class="mfoot"><button id="mPrev">◀ 이전 쪽</button><span id="mPage"></span><button id="mNext">다음 쪽 ▶</button></footer>
@@ -357,6 +362,7 @@ function renderManual(anim){
   $('#mKick').textContent=p?`SY-01 전용 게임 설명서 · ${p.teamType==='team'?'TEAM':'SOLO'} PROJECT`:'SY-01 PORTFOLIO SYSTEM · 본체 사용 설명서';
   $('#mTitle').innerHTML=p?p.title:`${prof.name}의 포트폴리오`;
   $('#mEd').innerHTML=p?p.period.split('(')[0].trim():'UNITY CLIENT DEV';
+  $('#mHome').hidden=!p;
   $('#mTabs').innerHTML=pg.map((x,i)=>`<button class="${i===page?'on':''}" data-i="${i}">${String(i+1).padStart(2,'0')} ${x[0]}</button>`).join('');
   document.querySelectorAll('#mTabs button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
   $('#mBody').innerHTML=`<div class="mpage ${anim?'turn':''}">${pg[page][1]()}</div>`; $('#mBody').scrollTop=0;
@@ -441,6 +447,7 @@ $('#kU').onclick=()=>shotBy(-1);
 $('#kD').onclick=()=>shotBy(1);
 $('#kA').onclick=()=>{if(loaded===null)insert(0);else turn(1)};
 $('#kB').onclick=()=>eject();
+$('#mHome').onclick=()=>eject();
 document.addEventListener('keydown',e=>{
   if(e.key==='ArrowUp'){e.preventDefault();shotBy(-1)}
   else if(e.key==='ArrowDown'){e.preventDefault();shotBy(1)}
