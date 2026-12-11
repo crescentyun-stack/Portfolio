@@ -186,6 +186,28 @@ h2.t{font-family:"Galmuri14",var(--px);font-size:clamp(18px,2.4vw,32px);color:#f
 .sk b{font-size:1.03em}.sk b small{font-family:var(--px);font-size:11px;color:var(--pdim);margin-left:6px}
 .sk li{list-style:none;font-size:.9em;color:#4a4450;padding-left:12px;position:relative}
 .sk li::before{content:"·";position:absolute;left:2px}
+.faq{display:grid;gap:8px;margin-bottom:26px}
+.faq details{border:2px solid var(--pink);background:#fff6}
+.faq summary{list-style:none;cursor:pointer;padding:9px 12px;font-weight:600;display:flex;gap:10px;align-items:flex-start}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";font-family:"Galmuri14",var(--px);font-weight:400;color:var(--mc);flex:none}
+.faq details[open] summary{background:var(--pink);color:var(--paper)}
+.faq details[open] summary::before{color:var(--scrHi)}
+.faq .ans{padding:10px 12px 12px 34px;font-size:.95em;color:#3f3944;position:relative}
+.faq .ans::before{content:"A";position:absolute;left:12px;top:10px;font-family:"Galmuri14",var(--px);color:#1f7a52}
+.ask{display:grid;gap:12px}
+.ask .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.ask label{display:grid;gap:4px;font-family:var(--px);font-size:12px;color:var(--pdim)}
+.ask label b{color:#b8325a;font-weight:400}
+.ask input,.ask textarea{font:15px/1.6 var(--ui);color:var(--pink);background:#fff;border:2px solid var(--pink);border-radius:3px;padding:8px 10px;min-width:0;width:100%}
+.ask textarea{min-height:130px;resize:vertical}
+.ask input:focus,.ask textarea:focus{outline:none;box-shadow:3px 3px 0 var(--mc)}
+.ask .send{justify-self:start;font-family:var(--px);font-size:13px;background:var(--mc);color:#fff;border:2px solid var(--pink);padding:8px 18px;box-shadow:3px 3px 0 var(--pink);cursor:pointer}
+.ask .send:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pink)}
+.ask .send:disabled{opacity:.6;cursor:wait}
+.ask .msg{font-size:14px;padding:10px 12px;border:2px solid currentColor}
+.ask .msg.ok{color:#1f7a52}.ask .msg.err{color:#b8325a}
+.ask .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .mfoot{flex:none;display:flex;justify-content:space-between;align-items:center;padding:10px 26px 12px 34px;border-top:1px solid #0000001a;font-family:var(--px);font-size:12px;color:var(--pdim)}
 .mfoot button{font-family:var(--px);font-size:12px;color:var(--pink);border:1.5px solid #00000030;padding:3px 10px;border-radius:3px}
 .mfoot button:hover{border-color:var(--pink)}
@@ -208,6 +230,34 @@ h2.t{font-family:"Galmuri14",var(--px);font-size:clamp(18px,2.4vw,32px);color:#f
 .thumb img{display:block;width:100%;height:auto}
 .thumb span{position:absolute;right:0;bottom:0;background:var(--pink);color:var(--paper);font-family:var(--px);font-size:11px;padding:2px 8px}
 .thumb:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--pink)}
+.dlg{position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 35%,#23334a,#0d1418 72%);overflow:hidden}
+.dlg .floor{position:absolute;left:0;right:0;bottom:0;height:42%;background:repeating-linear-gradient(90deg,#ffffff08 0 2px,transparent 2px 24px),linear-gradient(#1b2a26,#101a17)}
+.dlg .hero{position:absolute;left:50%;bottom:36%;width:19%;max-width:190px;transform:translateX(-50%);animation:bobH 1.6s steps(2) infinite}
+.dlg .hero svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 0 #0006)}
+@keyframes bobH{0%,100%{transform:translateX(-50%)}50%{transform:translate(-50%,-4px)}}
+.dlg .shadow{position:absolute;left:50%;bottom:34.5%;width:17%;max-width:165px;height:12px;border-radius:50%;background:#0008;transform:translateX(-50%)}
+.dlg .box{position:absolute;left:6%;right:6%;bottom:4%;height:29%;border:3px solid #e9f3ee;background:#071010eb;box-shadow:0 0 0 3px #0b1412,inset 0 0 0 2px #2f4a43;padding:14px 18px 10px;display:flex;flex-direction:column;cursor:pointer}
+.dlg .nm{position:absolute;left:calc(6% + 14px);bottom:calc(33% + 1px);font-size:13px;color:#0b1412;background:var(--scrHi);padding:3px 12px;border:3px solid #e9f3ee;border-bottom:0}
+.dlg .say{flex:1;min-height:0;overflow:auto;font-size:clamp(13px,1.2vw,16px);line-height:1.75;color:#eef7f2}
+.dlg .say .cur{animation:blink .8s steps(1) infinite;color:var(--scrHi)}
+.dlg .hint{flex:none;font-size:11px;color:var(--scrDim);text-align:right}
+.dlg .opts{position:absolute;right:3%;top:5%;width:35%;max-height:56%;overflow:auto;display:grid;gap:4px;padding:8px;background:#071010d9;border:2px solid #e9f3ee99}
+.dlg .opts .ttl{font-size:11px;color:var(--scrHi);padding:2px 4px 4px;letter-spacing:1px}
+.dlg .opts button{text-align:left;font-family:var(--px);font-size:clamp(11px,1vw,13px);color:#b9d6c6;padding:4px 6px 4px 20px;position:relative;line-height:1.45;border:1px solid transparent}
+.dlg .opts button.on,.dlg .opts button:hover{color:#fff;background:#ffffff14;border-color:#ffffff30}
+.dlg .opts button.on::before{content:"▶";position:absolute;left:5px;color:var(--scrHi);animation:blink .8s steps(1) infinite}
+.dlg .opts button.done{color:#6f9c84}
+.dlg .opts button.etc{color:#8fb8a4}
+.chat{display:grid;gap:12px;margin-bottom:16px}
+.chat .m{max-width:88%;padding:9px 13px;border:2px solid var(--pink);font-size:.95em;line-height:1.7;position:relative}
+.chat .m small{display:block;font-family:var(--px);font-size:11px;color:var(--pdim);margin-bottom:2px}
+.chat .dev{justify-self:start;background:#fff;box-shadow:3px 3px 0 var(--mc)}
+.chat .me{justify-self:end;background:var(--pink);color:var(--paper)}
+.chat .me small{color:#cfc6dc;text-align:right}
+.chat .empty{color:var(--pdim);font-size:.92em}
+.chatbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.chatbar button{font-family:var(--px);font-size:11px;color:var(--pdim);border:1.5px solid #00000030;padding:3px 9px;border-radius:3px;cursor:pointer}
+.chatbar button:hover{color:var(--pink);border-color:var(--pink)}
 .idle{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px}
 .idle h2{font-family:"Galmuri14",var(--px);font-weight:400;font-size:clamp(24px,3.4vw,44px);color:#fff}
 .idle p{font-size:12px;color:var(--scrDim);margin-top:6px}
@@ -286,9 +336,14 @@ async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)thr
 async function loadData(){
   const pf=await getJSON('data/portfolio.json');
   let PLAY={};try{PLAY=await getJSON('play.json')}catch(e){}
+  let FAQ={};try{FAQ=await getJSON('faq.json')}catch(e){}
   const list=await Promise.all(pf.projects.map(id=>getJSON(`data/projects/${encodeURIComponent(id)}.json`)));
   const pr=pf.profile||{};
   return {
+    greeting:escH(FAQ.greeting||''),
+    faq:(FAQ.items||[]).filter(x=>x&&x.q&&x.a).map(x=>({q:escH(x.q),a:escH(x.a).replace(/\n/g,'<br>')})),
+    formEndpoint:/^https:\/\/formspree\.io\/f\/[\w]+$/.test(FAQ.formEndpoint||'')?FAQ.formEndpoint:'',
+    gform:(g=>g&&/^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\/formResponse$/.test(g.action||'')&&['name','email','message'].every(k=>/^entry\.\d+$/.test(g[k]||''))?g:null)(FAQ.googleForm),
     profile:{name:escH(pr.name),nameEn:escH(pr.nameEn||pr.name),headline:escH(pr.headline),intro:escH(pr.intro),email:escH(pr.email),github:safeUrl(pr.github)},
     skills:(pf.skills||[]).map(k=>({name:escH(k.name),ev:(k.evidence||[]).map(e=>({text:fmt(e.text),project:e.project}))})),
     projects:list.map((d,i)=>{
@@ -343,6 +398,18 @@ const SYS_PAGES=[
   ['연락처',()=>`<h3>연락처</h3><dl class="spec"><dt>EMAIL</dt><dd>${prof.email}</dd>${prof.github?`<dt>GITHUB</dt><dd>${prof.github.replace('https://','')}</dd>`:''}</dl>
     <div class="mlinks">${prof.github?`<a href="${prof.github}" target="_blank" rel="noopener">GitHub 열기 ↗</a>`:''}<a href="portfolio.html">문서형 포트폴리오 ↗</a></div>
     <h3 style="margin-top:24px">수록 게임</h3><div class="feat">${P.map((p,i)=>`<div><span class="n" style="background:${p.color}">${i+1}</span><b>${p.title}</b><p>${p.tagline}</p></div>`).join('')}</div>`],
+  ['질문하기',()=>`<div class="chatbar"><h3 style="margin:0">대화 기록</h3>${chatLog.length>1?'<button id="chatClear">기록 지우기</button>':''}</div>
+    <p style="margin-bottom:14px;font-size:.92em;color:#5b5348">게임기 화면 오른쪽 위의 질문을 골라 보세요. <b>▲ ▼</b>로 고르고 <b>A</b>(또는 클릭)로 물어봅니다.</p>
+    <div class="chat" id="chat">${chatLog.map(m=>m.who==='me'?`<div class="m me"><small>나</small>${m.text}</div>`:`<div class="m dev"><small>${prof.name}</small>${m.text}</div>`).join('')}</div>
+    <h3 id="askHead" style="margin-top:26px">질문 남기기</h3>
+    <p style="margin-bottom:14px">${DATA.faq.length?'목록에 없는 질문은 여기에 남겨 주세요. ':''}궁금한 점을 남겨 주시면 메일로 답변드리겠습니다.</p>
+    ${(DATA.gform||DATA.formEndpoint)?`<form class="ask" id="askForm" novalidate>
+      <div class="row"><label><span>이름 · 소속</span><input id="askName" name="name" autocomplete="name" placeholder="예: 홍길동 / ○○게임즈"></label>
+      <label><span>답변 받을 이메일 <b>*</b></span><input id="askEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label></div>
+      <label><span>질문 <b>*</b></span><textarea id="askMsg" name="message" required placeholder="예: 이그드라실에서 await 가능한 UI를 만든 이유가 궁금합니다."></textarea></label>
+      <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="send" type="submit">질문 보내기 ▶</button><div id="askMsgBox" aria-live="polite"></div></form>`
+    :`<dl class="spec"><dt>EMAIL</dt><dd>${prof.email}</dd></dl><div class="mlinks"><a href="mailto:${prof.email}">메일로 질문하기 ↗</a></div>`}`],
 ];
 function projPages(p){return [
   ['게임 소개',()=>`<h3>게임 소개</h3><p class="lead">${p.tagline}</p>
@@ -367,10 +434,12 @@ function renderManual(anim){
   document.querySelectorAll('#mTabs button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
   $('#mBody').innerHTML=`<div class="mpage ${anim?'turn':''}">${pg[page][1]()}</div>`; $('#mBody').scrollTop=0;
   $('#mPage').textContent=`p.${page+1} / ${pg.length}`;
-  bindThumbs();
+  bindThumbs(); bindAsk();
 }
 function renderScreen(){
   const s=$('#scr');
+  if(dlgOn()){renderDlg();return}
+  stopType();
   if(loaded===null){
     s.innerHTML=`<div class="idle"><div><p>UNITY CLIENT DEVELOPER</p><h2>${prof.nameEn.toUpperCase()}</h2><div class="ins blink">INSERT CARTRIDGE</div><p>선반에서 카트리지를 골라 꽂아 주세요</p></div></div>`;
   }else{
@@ -384,12 +453,40 @@ function renderScreen(){
   }
   s.classList.remove('off');
 }
-function go(i){if(busy)return;const n=pages().length;page=(i+n)%n;renderManual(true);if(loaded===null)renderScreen()}
+function go(i){if(busy)return;const n=pages().length;const was=dlgOn();page=(i+n)%n;if(was&&!dlgOn())stopType();if(dlgOn())initChat();renderManual(true);if(loaded===null)renderScreen()}
 let shot=0, autoT=null, hover=false;
 function setShot(i,user=true){if(loaded===null||busy)return;shot=i;renderScreen();if(user)restartAuto()}
 function shotBy(d){setShot(shot+d)}
 function restartAuto(){clearInterval(autoT);if(reduce)return;autoT=setInterval(()=>{if(loaded!==null&&!busy&&!hover&&document.visibilityState==='visible')setShot(shot+1,false)},5000)}
 $('#screen').addEventListener('mouseenter',()=>hover=true);$('#screen').addEventListener('mouseleave',()=>hover=false);
+let askDraft={};
+function bindAsk(){
+  const cc=$('#chatClear'); if(cc)cc.onclick=()=>{stopType();chatLog=[];asked.clear();initChat();dlg.needType=false;renderManual(false);if(dlgOn())renderDlg()};
+  const f=$('#askForm'); if(!f)return;
+  ['askName','askEmail','askMsg'].forEach(k=>{const el=$('#'+k);if(askDraft[k])el.value=askDraft[k];el.oninput=()=>askDraft[k]=el.value});
+  f.onsubmit=async e=>{
+    e.preventDefault();
+    const box=$('#askMsgBox'), btn=f.querySelector('.send'), email=$('#askEmail').value.trim(), msg=$('#askMsg').value.trim();
+    const say=(t,ok)=>{box.className='msg '+(ok?'ok':'err');box.textContent=t};
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){say('답변 받을 이메일 주소를 확인해 주세요.');$('#askEmail').focus();return}
+    if(msg.length<5){say('질문 내용을 조금 더 적어 주세요.');$('#askMsg').focus();return}
+    btn.disabled=true;btn.textContent='보내는 중…';
+    try{
+      if(f._gotcha&&f._gotcha.value)throw new Error('bot');
+      if(DATA.gform){
+        // 구글폼: 응답 내용을 돌려주지 않는 방식(no-cors)이라 네트워크 오류만 실패로 봄
+        const g=DATA.gform, body=new URLSearchParams();
+        body.append(g.name,$('#askName').value.trim()); body.append(g.email,email); body.append(g.message,msg);
+        await fetch(g.action,{method:'POST',mode:'no-cors',body});
+      }else{
+        const r=await fetch(DATA.formEndpoint,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});
+        if(!r.ok)throw new Error(r.status);
+      }
+      f.reset();askDraft={};say('질문을 보냈어요. 남겨 주신 이메일로 답변드리겠습니다. 감사합니다!',true);
+    }catch(err){say(`보내지 못했어요. 잠시 뒤 다시 시도하거나 ${prof.email} 로 메일을 보내 주세요.`)}
+    finally{btn.disabled=false;btn.textContent='질문 보내기 ▶'}
+  };
+}
 function bindThumbs(){document.querySelectorAll('.thumb').forEach(t=>t.onclick=()=>{const p=P[loaded];const i=p.shots.findIndex(x=>x.src===t.dataset.src);if(i>=0){setShot(i);$('#screen').scrollIntoView({behavior:'smooth',block:'nearest'})}})}
 function turn(d){go(page+d)}
 
@@ -426,6 +523,59 @@ function eject(after){
     loaded=null;page=0;clearInterval(autoT);renderManual(true);renderScreen();updateStart();busy=false;after&&after()};
 }
 
+// ── 질문하기: 화면 가운데 캐릭터 · 아래 대화창 · 오른쪽 위 질문 선택지 / 설명서에는 대화 기록 ──
+let dlg={sel:0,text:'',typing:false,needType:true}, typeT=null, chatLog=[], asked=new Set();
+const dlgOn=()=>loaded===null&&pages()[page]&&pages()[page][0]==='질문하기';
+const HERO=['....hhhh....','...hhhhhh...','..hhhhhhhh..','..hssssssh..','..hsesseshh.','..hssssssh..','...ssssss...','..cccccccc..','.scccwwccccs.','.s.cccccc.s.','...dddddd...','...pp..pp...','...pp..pp...','..ee....ee..'];
+const HPAL={h:'#2b2240',s:'#ffd9b8',e:'#0b0e1c',c:'#2F6FEB',d:'#1d4bb0',p:'#3a3f6a',w:'#ffffff',m:'#b8325a'};
+function heroSVG(talk){const rows=HERO.slice();if(talk)rows[5]='..hssmmssh..';
+  return `<svg viewBox="0 0 13 14" shape-rendering="crispEdges" aria-hidden="true">${rows.map((r,y)=>[...r].map((c,x)=>HPAL[c]?`<rect x="${x}" y="${y}" width="1" height="1" fill="${HPAL[c]}"/>`:'').join('')).join('')}</svg>`}
+const greetText=()=>DATA.greeting||`안녕하세요! 유니티 클라이언트 개발자 ${prof.name}입니다. 오른쪽 위에서 궁금한 질문을 골라 주세요.${DATA.faq.length?'':'<br>(답변을 준비하고 있어요. 질문을 남겨 주시면 메일로 답해 드릴게요.)'}`;
+function initChat(){if(chatLog.length)return;const g=greetText();chatLog=[{who:'dev',text:g}];dlg={sel:0,text:g,typing:false,needType:true}}
+function dlgOpts(){return [...DATA.faq.map((f,i)=>({q:f.q,i})),{q:'목록에 없는 질문 남기기',etc:'ask'}]}
+function stopType(){clearInterval(typeT);typeT=null}
+function renderDlg(){
+  initChat();
+  const s=$('#scr'), o=dlgOpts();
+  s.innerHTML=`<div class="dlg"><div class="floor"></div><div class="shadow"></div><div class="hero" id="hero">${heroSVG(false)}</div>
+    <div class="opts" role="listbox" aria-label="질문 고르기"><div class="ttl">? 질문 고르기</div>${o.map((x,k)=>`<button class="${k===dlg.sel?'on':''} ${x.etc?'etc':''} ${asked.has(k)&&!x.etc?'done':''}" data-k="${k}" role="option" aria-selected="${k===dlg.sel}">${x.etc?'✉ ':'Q. '}${x.q}</button>`).join('')}</div>
+    <span class="nm">${prof.name}</span>
+    <div class="box" id="dlgBox"><div class="say" id="say" aria-live="polite"></div><div class="hint" id="dlgHint"></div></div></div>`;
+  s.classList.remove('off');
+  s.querySelectorAll('.opts button').forEach(b=>{b.onclick=()=>{dlg.sel=+b.dataset.k;markSel();ask(dlg.sel)};b.onmouseenter=()=>{dlg.sel=+b.dataset.k;markSel()}});
+  s.querySelector('.opts .on')?.scrollIntoView({block:'nearest'});
+  $('#dlgBox').onclick=()=>{if(dlg.typing)dlg.finish()};
+  if(dlg.needType){dlg.needType=false;typeOut(dlg.text)}else showText(dlg.text);
+}
+function markSel(){document.querySelectorAll('.dlg .opts button').forEach(x=>{const on=+x.dataset.k===dlg.sel;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});document.querySelector('.dlg .opts .on')?.scrollIntoView({block:'nearest'})}
+const plainOf=html=>new DOMParser().parseFromString(html.replace(/<br\s*\/?>/g,'\n'),'text/html').documentElement.textContent;
+function showText(html){const say=$('#say');if(!say)return;say.innerHTML=escH(plainOf(html)).replace(/\n/g,'<br>');$('#dlgHint').textContent='▲▼ 질문 고르기 · A 묻기'}
+function typeOut(html){
+  stopType();
+  const say=$('#say'), hero=$('#hero'), hint=$('#dlgHint'), plain=plainOf(html);
+  let n=reduce?plain.length:0; dlg.typing=true; hint.textContent='A 또는 클릭: 끝까지 보기';
+  const draw=()=>{say.innerHTML=escH(plain.slice(0,n)).replace(/\n/g,'<br>')+(n<plain.length?'<span class="cur">▌</span>':'');say.scrollTop=say.scrollHeight};
+  const end=()=>{stopType();dlg.typing=false;n=plain.length;draw();if(hero)hero.innerHTML=heroSVG(false);hint.textContent='▲▼ 다른 질문 고르기 · A 묻기'};
+  dlg.finish=end;
+  if(n>=plain.length){end();return}
+  draw();
+  typeT=setInterval(()=>{n+=1;draw();if(hero)hero.innerHTML=heroSVG(n%6<3);if(n>=plain.length)end()},32);
+}
+function ask(k){
+  if(!dlgOn())return;
+  const o=dlgOpts()[k];
+  const ans=o.etc?'좋아요! 오른쪽 설명서 아래 "질문 남기기"에 적어 주시면, 남겨 주신 이메일로 답해 드릴게요.':DATA.faq[o.i].a;
+  chatLog.push({who:'me',text:o.q},{who:'dev',text:ans}); if(!o.etc)asked.add(k);
+  dlg.text=ans; dlg.needType=true; renderDlg();
+  renderManual(false);
+  const body=$('#mBody');
+  if(o.etc){const h=$('#askHead');if(h){body.scrollTop=h.offsetTop-12;setTimeout(()=>($('#askName')||$('#askEmail'))?.focus({preventScroll:true}),reduce?0:300)}}
+  else{const c=$('#chat');if(c&&c.lastElementChild){const last=c.lastElementChild;body.scrollTop=Math.max(0,last.offsetTop+last.offsetHeight-body.clientHeight+40)}}
+}
+function dlgMove(d){const n=dlgOpts().length;dlg.sel=(dlg.sel+d+n)%n;markSel()}
+function dlgOk(){if(dlg.typing){dlg.finish();return}ask(dlg.sel)}
+function dlgBack(){if(dlg.typing)dlg.finish()}
+
 // START: 꽂은 게임을 새 창에서 플레이
 function toast(title,msg,ms=2200){const t=document.createElement('div');t.className='toast';t.innerHTML=`<div><b>${title}</b><p>${msg}</p></div>`;
   $('#screen').appendChild(t);t.onclick=()=>t.remove();setTimeout(()=>t.remove(),ms)}
@@ -443,17 +593,18 @@ $('#kStart').onclick=startGame;
 // 버튼
 $('#kL').onclick=()=>turn(-1); $('#kR').onclick=()=>turn(1);
 $('#mPrev').onclick=()=>turn(-1); $('#mNext').onclick=()=>turn(1);
-$('#kU').onclick=()=>shotBy(-1);
-$('#kD').onclick=()=>shotBy(1);
-$('#kA').onclick=()=>{if(loaded===null)insert(0);else turn(1)};
-$('#kB').onclick=()=>eject();
+$('#kU').onclick=()=>{if(dlgOn())dlgMove(-1);else shotBy(-1)};
+$('#kD').onclick=()=>{if(dlgOn())dlgMove(1);else shotBy(1)};
+$('#kA').onclick=()=>{if(dlgOn())dlgOk();else if(loaded===null)insert(0);else turn(1)};
+$('#kB').onclick=()=>{if(dlgOn())dlgBack();else eject()};
 $('#mHome').onclick=()=>eject();
 document.addEventListener('keydown',e=>{
-  if(e.key==='ArrowUp'){e.preventDefault();shotBy(-1)}
-  else if(e.key==='ArrowDown'){e.preventDefault();shotBy(1)}
+  if(e.target.closest('input,textarea,select'))return;
+  if(e.key==='ArrowUp'){e.preventDefault();$('#kU').onclick()}
+  else if(e.key==='ArrowDown'){e.preventDefault();$('#kD').onclick()}
   else if(e.key==='ArrowLeft')turn(-1);
   else if(e.key==='ArrowRight')turn(1);
-  else if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();eject()}
+  else if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();$('#kB').onclick()}
   else if(/^[1-9]$/.test(e.key)&&+e.key<=P.length)insert(+e.key-1);
   else if(e.key==='Enter'&&!e.target.closest('button,a'))$('#kA').click();
   else if(e.key===' '&&!e.target.closest('button,a')){e.preventDefault();startGame()}
